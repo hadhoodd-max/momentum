@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار الدفع وكمية التحرك والتصادمات</title>
+  <style>
+    body { font-family: "Segoe UI", Tahoma, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 16px; line-height: 1.7; }
+    .container { max-width: 780px; margin: 0 auto; }
+    .header { background: #1e3a8a; color: #fff; padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 18px; }
+    .card { background: #fff; border-radius: 12px; padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .card img { max-width: 100%; height: auto; display: block; margin: 12px auto; border: 1px solid #e2e8f0; border-radius: 8px; }
+    label.opt { display: block; padding: 9px 12px; margin: 6px 0; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; }
+    label.opt:hover { background: #eff6ff; border-color: #2563eb; }
+    input[type="text"], input[type="number"], select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; box-sizing: border-box; margin-top: 6px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    button { width: 100%; background: #1e3a8a; color: #fff; border: none; padding: 14px; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; }
+    button:disabled { opacity: 0.6; }
+    #result { display: none; background: #dcfce7; border: 1px solid #16a34a; padding: 18px; border-radius: 12px; text-align: center; margin-top: 16px; font-size: 18px; }
+    @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h2>اختبار الفيزياء: الدفع وكمية التحرك والتصادمات</h2>
+    <p>أجب عن جميع الأسئلة — في الخانات الرقمية اكتب <strong>الرقم فقط</strong> بدون وحدات</p>
+  </div>
+
+  <form id="quizForm">
+    <div class="card">
+      <div class="grid2">
+        <div>
+          <label>اسم الطالب ثلاثيًا:</label>
+          <input type="text" id="studentName" required placeholder="مثال: أحمد محمد علي" />
+        </div>
+        <div>
+          <label>الصف / المجموعة:</label>
+          <input type="text" id="studentGrade" required placeholder="مثال: الثاني الثانوي - مجموعة أ" />
+        </div>
+      </div>
+    </div>
+
+    <!-- س1 -->
+    <div class="card">
+      <p><strong>1.</strong> جسم A كتلته 2.0 kg يتحرك بسرعة 6.0 m/s، اصطدم بجسم B كتلته 4.0 kg يتحرك في الاتجاه المعاكس بسرعة 2.0 m/s. إذا التصق الجسمان معًا بعد التصادم، فما سرعتهما واتجاه حركتهما؟</p>
+      <label class="opt"><input type="radio" name="q1" value="0.67 m/s في اتجاه A"> 0.67 m/s في اتجاه A</label>
+      <label class="opt"><input type="radio" name="q1" value="0.67 m/s في اتجاه B"> 0.67 m/s في اتجاه B</label>
+      <label class="opt"><input type="radio" name="q1" value="2.0 m/s في اتجاه A"> 2.0 m/s في اتجاه A</label>
+      <label class="opt"><input type="radio" name="q1" value="2.0 m/s في اتجاه B"> 2.0 m/s في اتجاه B</label>
+    </div>
+
+    <!-- س2 -->
+    <div class="card">
+      <p><strong>2.</strong> على سطح أفقي أملس، يتحرك الجسم A كتلته 1.5 kg بسرعة 6.0 m/s في اتجاه موجب المحور الأفقي، ويصطدم بالجسم B كتلته 3.0 kg الساكن. بعد التصادم ينحرف A بزاوية 30° فوق الأفقي وB بزاوية 60° تحت الأفقي. أوجد السرعتين النهائيتين (الرقم فقط بـ m/s):</p>
+      <img src="q2_2d_collision.png" alt="رسم تصادم A و B بزاويتين 30 و 60" />
+      <div class="grid2">
+        <div><label>سرعة الجسم A بعد التصادم:</label><input type="number" step="any" name="q2a" placeholder="اكتب الرقم فقط" /></div>
+        <div><label>سرعة الجسم B بعد التصادم:</label><input type="number" step="any" name="q2b" placeholder="اكتب الرقم فقط" /></div>
+      </div>
+    </div>
+
+    <!-- س3 -->
+    <div class="card">
+      <p><strong>3.</strong> يضرب لاعب تنس الكرة بمضرب فتؤثر القوة المتوسطة لمدة 4×10⁻³ s لإكسابها من السكون سرعة 50 m/s. إذا كانت كتلة الكرة 0.060 kg فما مقدار الدفع الذي تلقته؟</p>
+      <label class="opt"><input type="radio" name="q3" value="3.0 N·s"> 3.0 N·s</label>
+      <label class="opt"><input type="radio" name="q3" value="5.0 N·s"> 5.0 N·s</label>
+      <label class="opt"><input type="radio" name="q3" value="7.5 N·s"> 7.5 N·s</label>
+      <label class="opt"><input type="radio" name="q3" value="15 N·s"> 15 N·s</label>
+    </div>
+
+    <!-- س4 -->
+    <div class="card">
+      <p><strong>4.</strong> عند ثبات التغير في كمية التحرك، إذا تضاعف زمن التصادم فإن القوة المتوسطة:</p>
+      <label class="opt"><input type="radio" name="q4" value="تتضاعف"> تتضاعف</label>
+      <label class="opt"><input type="radio" name="q4" value="تقل إلى النصف"> تقل إلى النصف</label>
+      <label class="opt"><input type="radio" name="q4" value="لا تتغير"> لا تتغير</label>
+      <label class="opt"><input type="radio" name="q4" value="تزداد أربعة أمثال"> تزداد أربعة أمثال</label>
+    </div>
+
+    <!-- س5 -->
+    <div class="card">
+      <p><strong>5.</strong> جسم كتلته 9.0 kg ساكن ينفجر إلى جسم A كتلته <strong>5.0 kg</strong> وجسم B كتلته 4.0 kg. إذا تحرك الجسم A بعد الانفجار نحو اليسار بسرعة 8.0 m/s، فأوجد سرعة الجسم B واتجاه حركته:</p>
+      <img src="q5_explosion.png" alt="رسم انفجار جسم 9 كجم إلى 5 كجم و 4 كجم" />
+      <div class="grid2">
+        <div><label>مقدار سرعة B (الرقم فقط):</label><input type="number" step="any" name="q5a" placeholder="اكتب الرقم فقط" /></div>
+        <div>
+          <label>اتجاه حركة B:</label>
+          <select name="q5b">
+            <option value="">-- اختر --</option>
+            <option value="نحو اليمين">نحو اليمين</option>
+            <option value="نحو اليسار">نحو اليسار</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- س6 -->
+    <div class="card">
+      <p><strong>6.</strong> يتصادم جسم متحرك كتلته m₁ = 0.50 kg بسرعة <strong>6.0 m/s</strong> نحو الشرق مع جسم ساكن كتلته m₂ = 1.00 kg، ويلتحمان ويتحركان معًا بعد التصادم. احسب سرعة الجسمين معًا بعد التصادم (الرقم فقط):</p>
+      <input type="number" step="any" name="q6" placeholder="اكتب الرقم فقط" />
+    </div>
+
+    <!-- س7 -->
+    <div class="card">
+      <p><strong>7.</strong> على سطح أفقي أملس، يصطدم الجسم A كتلته 0.30 kg متحركًا بسرعة 4.0 m/s بالجسم B كتلته 0.60 kg الساكن. يتحرك A بعد التصادم عموديًا على خط الحركة الأصلي، بينما يتحرك B بزاوية 60° أسفل خط الحركة الأصلي. أوجد السرعتين النهائيتين (الرقم فقط):</p>
+      <img src="q7_2d_90_60.png" alt="رسم تصادم عمودي وزاوية 60" />
+      <div class="grid2">
+        <div><label>سرعة الجسم A بعد التصادم:</label><input type="number" step="any" name="q7a" placeholder="اكتب الرقم فقط" /></div>
+        <div><label>سرعة الجسم B بعد التصادم:</label><input type="number" step="any" name="q7b" placeholder="اكتب الرقم فقط" /></div>
+      </div>
+    </div>
+
+    <!-- س8 -->
+    <div class="card">
+      <p><strong>8.</strong> كرة كتلتها 0.20 kg تتحرك شرقًا بسرعة 5 m/s ثم ضُربت فتحركت غربًا بسرعة 3 m/s. ما مقدار الدفع المؤثر على الكرة واتجاهه؟</p>
+      <label class="opt"><input type="radio" name="q8" value="0.4 N·s غربًا"> 0.4 N·s غربًا</label>
+      <label class="opt"><input type="radio" name="q8" value="1.0 N·s شرقًا"> 1.0 N·s شرقًا</label>
+      <label class="opt"><input type="radio" name="q8" value="1.6 N·s غربًا"> 1.6 N·s غربًا</label>
+      <label class="opt"><input type="radio" name="q8" value="1.6 N·s شرقًا"> 1.6 N·s شرقًا</label>
+    </div>
+
+    <!-- س9 -->
+    <div class="card">
+      <p><strong>9.</strong> عند ثبات التغير في كمية التحرك، إذا قل زمن التصادم إلى النصف فإن القوة المتوسطة:</p>
+      <label class="opt"><input type="radio" name="q9" value="تتضاعف"> تتضاعف</label>
+      <label class="opt"><input type="radio" name="q9" value="تقل إلى النصف"> تقل إلى النصف</label>
+      <label class="opt"><input type="radio" name="q9" value="لا تتغير"> لا تتغير</label>
+      <label class="opt"><input type="radio" name="q9" value="تزداد أربعة أمثال"> تزداد أربعة أمثال</label>
+    </div>
+
+    <!-- س10 -->
+    <div class="card">
+      <p><strong>10.</strong> على سطح أفقي أملس، يصطدم الجسم A كتلته 0.40 kg متحركًا بسرعة 6.0 m/s بالجسم B كتلته 0.80 kg الذي يتحرك في نفس الاتجاه بسرعة 1.5 m/s. بعد التصادم ينحرف A بزاوية 53° أعلى الأفقي وB بزاوية 30° أسفل الأفقي. أوجد السرعتين النهائيتين (الرقم فقط):</p>
+      <img src="q10_2d_53_30.png" alt="رسم تصادم A و B بزاويتين 53 و 30" />
+      <div class="grid2">
+        <div><label>سرعة الجسم A بعد التصادم:</label><input type="number" step="any" name="q10a" placeholder="اكتب الرقم فقط" /></div>
+        <div><label>سرعة الجسم B بعد التصادم:</label><input type="number" step="any" name="q10b" placeholder="اكتب الرقم فقط" /></div>
+      </div>
+    </div>
+
+    <!-- س11 -->
+    <div class="card">
+      <p><strong>11.</strong> كرة كتلتها 0.10 kg تتحرك بسرعة 8 m/s، ثم ضُربت فأصبحت تتحرك بسرعة 6 m/s في اتجاه يصنع زاوية قائمة مع اتجاه حركتها الابتدائية. ما مقدار الدفع المؤثر على الكرة؟</p>
+      <label class="opt"><input type="radio" name="q11" value="0.20 N·s"> 0.20 N·s</label>
+      <label class="opt"><input type="radio" name="q11" value="0.60 N·s"> 0.60 N·s</label>
+      <label class="opt"><input type="radio" name="q11" value="1.00 N·s"> 1.00 N·s</label>
+      <label class="opt"><input type="radio" name="q11" value="1.40 N·s"> 1.40 N·s</label>
+    </div>
+
+    <!-- س12 -->
+    <div class="card">
+      <p><strong>12.</strong> عند ثبات التغير في كمية التحرك، إذا أصبح زمن التصادم أربعة أمثال ما كان عليه فإن القوة المتوسطة:</p>
+      <label class="opt"><input type="radio" name="q12" value="تتضاعف"> تتضاعف</label>
+      <label class="opt"><input type="radio" name="q12" value="تقل إلى النصف"> تقل إلى النصف</label>
+      <label class="opt"><input type="radio" name="q12" value="لا تتغير"> لا تتغير</label>
+      <label class="opt"><input type="radio" name="q12" value="تقل إلى الربع"> تقل إلى الربع</label>
+    </div>
+
+    <!-- س13 -->
+    <div class="card">
+      <p><strong>13.</strong> على سطح أفقي أملس، يتحرك الجسم A كتلته 0.30 kg بسرعة 5 m/s ليصطدم بالجسم B كتلته 0.60 kg الذي يتحرك في نفس الاتجاه بسرعة 2 m/s. إذا تحرك A بعد التصادم بزاوية 90° على اتجاه حركته الأصلي بسرعة 3 m/s؛ فإن مقدار سرعة الجسم B بعد التصادم والزاوية (θ) أسفل خط الحركة الأصلي هما:</p>
+      <label class="opt"><input type="radio" name="q13" value="4.74 m/s , θ ≈ 18.43°"> 4.74 m/s , θ ≈ 18.43°</label>
+      <label class="opt"><input type="radio" name="q13" value="3.25 m/s , θ ≈ 26.56°"> 3.25 m/s , θ ≈ 26.56°</label>
+      <label class="opt"><input type="radio" name="q13" value="2.89 m/s , θ ≈ 30.96°"> 2.89 m/s , θ ≈ 30.96°</label>
+      <label class="opt"><input type="radio" name="q13" value="4.74 m/s , θ ≈ 26.56°"> 4.74 m/s , θ ≈ 26.56°</label>
+    </div>
+
+    <button type="submit" id="submitBtn">إرسال الإجابات وعرض الدرجة</button>
+  </form>
+
+  <div id="result"></div>
+</div>
+
+<script>
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwvwJKRRiyMzx_nZrge9v5cSHRO0u-vS9W9MnfXwDXqhugaSWgFQUtqjTlI82EibLxr/exec";
+
+document.getElementById("quizForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+  btn.textContent = "جاري التصحيح والإرسال...";
+
+  const fd = new FormData(e.target);
+  const answers = {};
+  for (const [k, v] of fd.entries()) answers[k] = v;
+
+  const payload = {
+    name: document.getElementById("studentName").value.trim(),
+    grade: document.getElementById("studentGrade").value.trim(),
+    answers
+  };
+
+  try {
+    const res = await fetch(WEB_APP_URL, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    const box = document.getElementById("result");
+    box.style.display = "block";
+    if (data.ok) {
+      box.innerHTML = `<strong>تم إرسال إجاباتك بنجاح!</strong><br>درجتك: ${data.score} من ${data.total} (${data.percentage})`;
+      e.target.style.display = "none";
+    } else {
+      box.style.background = "#fee2e2";
+      box.textContent = "حدث خطأ أثناء التسجيل: " + (data.error || "حاول مرة أخرى");
+      btn.disabled = false;
+      btn.textContent = "إرسال الإجابات وعرض الدرجة";
+    }
+  } catch (err) {
+    alert("تعذر الاتصال بالخادم، تأكد من الإنترنت أو رابط Web App.");
+    btn.disabled = false;
+    btn.textContent = "إرسال الإجابات وعرض الدرجة";
+  }
+});
+</script>
+</body>
+</html>
